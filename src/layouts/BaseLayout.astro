@@ -50,5 +50,13 @@ const ogImageUrl = lang === 'en' ? 'https://cornch.me/og-en.png' : 'https://corn
   </head>
   <body>
     <slot />
+    <!-- Cloudflare Web Analytics -->
+    <script
+      is:inline
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "1f992dff37824908ba01554cac64e9b9"}'
+    ></script>
+    <!-- End Cloudflare Web Analytics -->
   </body>
 </html>

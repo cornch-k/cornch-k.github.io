@@ -1,0 +1,150 @@
+---
+import type { CvContent } from '../data/cv';
+
+interface Props {
+  content: CvContent;
+}
+
+const { content } = Astro.props;
+const isKo = content.lang === 'ko';
+---
+
+<main class="cv-sheet">
+  <nav class="utility-bar" aria-label={isKo ? '언어 전환' : 'Language switcher'}>
+    <span>{content.siteLabel}</span>
+    <div class="lang-switch">
+      <a href="/" class:list={['lang-link', { active: isKo }]} aria-current={isKo ? 'page' : undefined}>KR</a>
+      <span aria-hidden="true">/</span>
+      <a href="/en/" class:list={['lang-link', { active: !isKo }]} aria-current={!isKo ? 'page' : undefined}>EN</a>
+    </div>
+  </nav>
+
+  <header class="cv-header">
+    <div class="header-row">
+      <div class="identity">
+        <div class="name-line">
+          <h1>{content.name}</h1>
+          <span class="handle">{content.handle}</span>
+        </div>
+        <p class="affiliation">{content.affiliation}</p>
+        <p class="focus">{content.focus}</p>
+      </div>
+      <div class="contact-links">
+        {
+          content.contacts.map((c) => (
+            <a
+              href={c.href}
+              target={c.external ? '_blank' : undefined}
+              rel={c.external ? 'noopener noreferrer' : undefined}
+            >
+              {c.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+    <div class="header-rule" aria-hidden="true"></div>
+  </header>
+
+  <section class="cv-section" aria-labelledby="sec-summary">
+    <h2 id="sec-summary" class="section-heading">{content.sections.summary}</h2>
+    <div class="sentence-group">
+      {content.summaryLines.map((line) => <p class="sentence">{line}</p>)}
+    </div>
+  </section>
+
+  <section class="cv-section" aria-labelledby="sec-education">
+    <h2 id="sec-education" class="section-heading">{content.sections.education}</h2>
+    <div class="entry-top">
+      <div class="entry-left">
+        <h3 class="entry-title">{content.education.school}</h3>
+        <span class="entry-sub">{content.education.major}</span>
+      </div>
+      <span class="entry-right muted">{content.education.location}</span>
+    </div>
+  </section>
+
+  <section class="cv-section" aria-labelledby="sec-experience">
+    <h2 id="sec-experience" class="section-heading">{content.sections.experience}</h2>
+    <div class="entry-list">
+      {
+        content.experiences.map((exp) => (
+          <article class="entry exp-entry">
+            <div class="entry-top">
+              <h3 class="entry-title">{exp.title}</h3>
+              <span class="entry-right">{exp.period}</span>
+            </div>
+            <ul class="bullet-list">
+              {exp.bullets.map((b) => <li><span>{b}</span></li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="cv-section" aria-labelledby="sec-awards">
+    <h2 id="sec-awards" class="section-heading">{content.sections.awards}</h2>
+    <div class="entry-list compact">
+      {
+        content.awards.map((award) => (
+          <article class="entry">
+            <div class="entry-top">
+              <h3 class="entry-title">{award.title}</h3>
+              <span class="entry-right">{award.date}</span>
+            </div>
+            {award.lines && (
+              <div class="sentence-group">
+                {award.lines.map((line) => <p class="sentence">{line}</p>)}
+              </div>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="cv-section" aria-labelledby="sec-skills">
+    <h2 id="sec-skills" class="section-heading">{content.sections.skills}</h2>
+    <div class="skills-grid">
+      {
+        content.skills.map((row) => (
+          <>
+            <span class="skill-label">{row.label}</span>
+            <span class="skill-value">{row.value}</span>
+          </>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="cv-section" aria-labelledby="sec-projects">
+    <h2 id="sec-projects" class="section-heading">{content.sections.projects}</h2>
+    <div class="entry-list">
+      {
+        content.projects.map((proj) => (
+          <article class="entry proj-entry">
+            <div class="entry-top">
+              <div class="entry-left proj-head">
+                <h3 class="entry-title">{proj.name}</h3>
+                <a class="project-link" href={proj.href} target="_blank" rel="noopener noreferrer">
+                  {proj.displayUrl} ↗
+                </a>
+              </div>
+              <span class="entry-right muted desktop-only">{proj.stack}</span>
+            </div>
+            <div class="sentence-group">
+              {proj.lines.map((line) => <p class="sentence">{line}</p>)}
+            </div>
+            <p class="entry-meta mobile-only">{proj.stack}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <footer class="cv-footer">
+    <span>{content.footerLeft}</span>
+    <span>{content.footerRight}</span>
+  </footer>
+</main>

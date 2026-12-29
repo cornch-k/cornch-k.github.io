@@ -1,0 +1,635 @@
+@font-face {
+  font-family: 'MonoplexKR';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_Monoplex-kr@1.0/MonoplexKR-Medium.woff2')
+    format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MonoplexKR';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_Monoplex-kr@1.0/MonoplexKR-Bold.woff2')
+    format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #ffffff;
+  --ink: #09090b;
+  --secondary: #27272a;
+  --muted: #52525b;
+  --border: #e4e4e7;
+  --rule-strong: #09090b;
+  --link: #1e40af;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang='ko'] {
+  font-family: 'MonoplexKR', 'IBM Plex Mono', 'IBM Plex Sans KR', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html[lang='en'] {
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  margin: 0;
+  padding: 72px 24px;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 14.5px;
+  line-height: 26px;
+}
+
+html[lang='en'] body {
+  font-size: 14px;
+  line-height: 25px;
+}
+
+p,
+h1,
+h2,
+h3,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cv-sheet {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* 최상단 유틸리티 줄 */
+.utility-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lang-link {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.lang-link.active {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 헤더 블록 */
+.cv-header {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.name-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.name-line h1 {
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.handle {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.affiliation {
+  font-size: 14.5px;
+  line-height: 23px;
+  color: var(--secondary);
+  word-break: keep-all;
+}
+
+html[lang='en'] .affiliation {
+  font-size: 14px;
+}
+
+.focus {
+  font-size: 14.5px;
+  line-height: 23px;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+html[lang='en'] .focus {
+  font-size: 14px;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.contact-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.header-rule {
+  height: 1.5px;
+  width: 100%;
+  background: var(--rule-strong);
+}
+
+/* 공통 섹션 */
+.cv-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-heading {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+html[lang='en'] .section-heading {
+  font-size: 19px;
+  line-height: 27px;
+  letter-spacing: 0.03em;
+}
+
+.sentence-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sentence {
+  color: var(--secondary);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 항목 공통 행 */
+.entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.entry-list.compact {
+  gap: 16px;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.entry.exp-entry {
+  gap: 7px;
+}
+
+.entry-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.entry-left {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+.entry-title {
+  font-size: 15.5px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+html[lang='en'] .entry-title {
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.entry-sub {
+  font-size: 14.5px;
+  line-height: 23px;
+  color: var(--secondary);
+  word-break: keep-all;
+}
+
+html[lang='en'] .entry-sub {
+  font-size: 14px;
+}
+
+.entry-meta {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.entry-right {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--secondary);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.entry-right.muted {
+  color: var(--muted);
+}
+
+.project-link {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--link);
+  white-space: nowrap;
+}
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bullet-list li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  color: var(--secondary);
+  word-break: keep-all;
+}
+
+.bullet-list li::before {
+  content: '·';
+  color: var(--muted);
+}
+
+.mobile-only {
+  display: none;
+}
+
+/* 기술 스택 표 */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  row-gap: 10px;
+  column-gap: 16px;
+  align-items: baseline;
+}
+
+.skill-label {
+  font-weight: 700;
+  color: var(--secondary);
+  word-break: keep-all;
+}
+
+.skill-value {
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+/* 하단 푸터 */
+.cv-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+/* 모바일 반응형 (인쇄 시 A4 좁은 폭에 오적용되지 않도록 screen 한정) */
+@media screen and (max-width: 720px) {
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  body {
+    padding: 40px 20px;
+    font-size: 13.5px;
+    line-height: 23px;
+  }
+
+  .cv-sheet {
+    gap: 34px;
+  }
+
+  .cv-header {
+    gap: 16px;
+  }
+
+  .header-row {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .name-line h1 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .affiliation,
+  .focus {
+    font-size: 13.5px;
+    line-height: 22px;
+  }
+
+  .contact-links {
+    align-items: flex-start;
+  }
+
+  .section-heading {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .entry,
+  .entry.exp-entry {
+    gap: 10px;
+  }
+
+  .entry-list {
+    gap: 26px;
+  }
+
+  .entry-list.compact {
+    gap: 20px;
+  }
+
+  .entry-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+
+  .entry-left {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .entry-left.proj-head {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 6px 12px;
+  }
+
+  .entry-right {
+    font-size: 12.5px;
+    line-height: 18px;
+    color: var(--muted);
+    white-space: normal;
+  }
+
+  .project-link {
+    font-size: 12.5px;
+    line-height: 18px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .cv-sheet,
+  .cv-section,
+  .entry,
+  .skill-value {
+    min-width: 0;
+  }
+
+  .skills-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+  }
+
+  .skill-value {
+    margin-bottom: 10px;
+  }
+
+  .skill-value:last-child {
+    margin-bottom: 0;
+  }
+
+  .cv-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+/* A4 PDF 인쇄 전용 스타일 (Safari 머리말·꼬리말 포함 1쪽 완결 기준) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 13mm;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+    padding: 0;
+    font-size: 10.5px;
+    line-height: 16px;
+  }
+
+  html[lang='en'] body {
+    font-size: 10px;
+    line-height: 15.5px;
+  }
+
+  .utility-bar {
+    display: none !important;
+  }
+
+  .cv-sheet {
+    max-width: 100%;
+    gap: 13px;
+  }
+
+  .cv-header {
+    gap: 8px;
+  }
+
+  .identity {
+    gap: 3px;
+  }
+
+  .name-line h1 {
+    font-size: 19px;
+    line-height: 24px;
+  }
+
+  .handle,
+  .affiliation,
+  .focus,
+  html[lang='en'] .affiliation,
+  html[lang='en'] .focus {
+    font-size: 10.5px;
+    line-height: 15px;
+  }
+
+  .contact-links {
+    font-size: 10px;
+    line-height: 14px;
+    gap: 2px;
+  }
+
+  .cv-section {
+    gap: 6px;
+    break-inside: auto;
+  }
+
+  .section-heading,
+  html[lang='en'] .section-heading {
+    font-size: 12.5px;
+    line-height: 17px;
+    padding-bottom: 4px;
+  }
+
+  .entry-list {
+    gap: 8px;
+  }
+
+  .entry-list.compact {
+    gap: 6px;
+  }
+
+  .entry,
+  .entry.exp-entry {
+    gap: 2px;
+    break-inside: avoid;
+  }
+
+  .entry-title,
+  html[lang='en'] .entry-title {
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .entry-sub,
+  html[lang='en'] .entry-sub {
+    font-size: 10.5px;
+    line-height: 16px;
+  }
+
+  .entry-meta,
+  .entry-right,
+  .project-link,
+  .cv-footer {
+    font-size: 10px;
+    line-height: 15px;
+  }
+
+  .bullet-list {
+    gap: 2px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 84px 1fr;
+    row-gap: 3px;
+  }
+
+  .cv-footer {
+    padding-top: 8px;
+    margin-top: 2px;
+  }
+
+  a {
+    color: var(--ink);
+  }
+}

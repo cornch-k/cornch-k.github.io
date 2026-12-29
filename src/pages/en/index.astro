@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CvSheet from '../../components/CvSheet.astro';
+import { cvData } from '../../data/cv';
+
+const content = cvData.en;
+---
+
+<BaseLayout lang="en" title={content.pageTitle} description={content.metaDescription}>
+  <CvSheet content={content} />
+</BaseLayout>

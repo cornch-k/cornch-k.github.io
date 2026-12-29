@@ -68,7 +68,7 @@ export const cvData: Record<Locale, CvContent> = {
     lang: 'ko',
     pageTitle: 'Ahn Gi Gyeom (Cornch)',
     metaDescription:
-      '한국항공대학교 소프트웨어학과 Ahn Gi Gyeom (Cornch) — 임베디드 시스템, 온디바이스 AI, AI 에이전트',
+      '임베디드 시스템 · 온디바이스 AI · AI 에이전트 | 한국항공대학교 소프트웨어학과',
     siteLabel: 'cornch.me',
     name: 'Ahn Gi Gyeom',
     handle: 'Cornch',
@@ -160,7 +160,7 @@ export const cvData: Record<Locale, CvContent> = {
     lang: 'en',
     pageTitle: 'Ahn Gi Gyeom (Cornch)',
     metaDescription:
-      'Ahn Gi Gyeom (Cornch) — Software Engineering student at Korea Aerospace University focusing on embedded systems, on-device AI, and AI agents.',
+      'Embedded Systems · On-Device AI · AI Agents | Korea Aerospace University',
     siteLabel: 'cornch.me',
     name: 'Ahn Gi Gyeom',
     handle: 'Cornch',

@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://cornch-k.github.io',
+  site: 'https://cornch.me',
   output: 'static',
   trailingSlash: 'ignore',
 });
